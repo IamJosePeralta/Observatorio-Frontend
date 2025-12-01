@@ -1,0 +1,46 @@
+<div class="container mt-4">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Registrar Tipo de Delito</h5>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="tipoDelitoForm" (ngSubmit)="onSubmit()">
+  
+  
+          <div class="mb-3">
+            <label for="tipologia" class="form-label">Tipología del Delito</label>
+            <select class="form-select" id="tipologia" formControlName="tipologia">
+              <option value="">Seleccione una tipología</option>
+              <option *ngFor="let t of tipologias" [ngValue]="t.tipologia">
+                {{ t.tipologia }}
+              </option>
+            </select>
+            <div
+              *ngIf="tipoDelitoForm.get('tipologia')?.invalid && (tipoDelitoForm.get('tipologia')?.dirty || tipoDelitoForm.get('tipologia')?.touched)"
+              class="alert alert-danger mt-2">
+              <div *ngIf="tipoDelitoForm.get('tipologia')?.errors?.['required']">
+                La tipología del delito es obligatoria.
+              </div>
+            </div>
+  
+          </div>
+          <div class="mb-3">
+            <label for="nombreTipo" class="form-label">Nombre del Tipo de Delito</label>
+            <input type="text" class="form-control" id="nombreTipo" placeholder="Ej: Homicidio doloso"
+              formControlName="nombreTipo">
+            <div
+              *ngIf="tipoDelitoForm.get('nombreTipo')?.invalid && (tipoDelitoForm.get('nombreTipo')?.dirty || tipoDelitoForm.get('nombreTipo')?.touched)"
+              class="alert alert-danger mt-2">
+              <div *ngIf="tipoDelitoForm.get('nombreTipo')?.errors?.['required']">
+                El nombre del tipo de delito es obligatorio.
+              </div>
+              <div *ngIf="tipoDelitoForm.get('nombreTipo')?.errors?.['minlength']">
+                El nombre del tipo de delito debe tener al menos 3 caracteres.
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Registrar Tipo de Delito</button>
+        </form>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,85 @@
+<div class="container my-4">
+    <h3 class="mb-4"><i class="bi bi-file-earmark-text me-2"></i>Gestión de Informes</h3>
+  
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-primary text-white">
+        <i class="bi bi-cloud-upload me-2"></i> Subir nuevo informe
+      </div>
+      <div class="card-body">
+        <form [formGroup]="informeForm" (ngSubmit)="onSubmit()">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label for="nombre" class="form-label">Título del Informe</label>
+              <input type="text" formControlName="nombre" id="nombre" class="form-control" placeholder="Informe anual de seguridad">
+            </div>
+            <div class="col-md-4">
+              <label for="descripcion" class="form-label">Descripción del Informe</label>
+              <input type="text" formControlName="descripcion" id="descripcion" class="form-control" placeholder="Descripción">
+            </div>
+            <div class="col-md-4">
+              <label for="archivo" class="form-label">Archivo PDF</label>
+              <input type="file" (change)="onFileSelected($event)" id="archivo" class="form-control" accept="application/pdf">
+            </div>
+            <div class="col-md-4 d-grid">
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-upload me-1"></i> Subir Informe
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  
+    <div class="card shadow-sm">
+      <div class="card-header bg-secondary text-white">
+        <i class="bi bi-folder2-open me-2"></i> Lista de Informes
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th>Archivo</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let informe of informes">
+              <td>{{ informe.nombre }}</td>
+              <td>{{informe.descripcion}}</td>
+              <td>{{ informe.fechaSubida }}</td>
+              <td>
+                <span class="badge bg-success" *ngIf="informe.accesoPublico">Publicado</span>
+                <span class="badge bg-secondary" *ngIf="!informe.accesoPublico">No publicado</span>
+              </td>
+              <td>
+                <a [href]="informe.urlArchivo" target="_blank" class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-file-earmark-pdf"></i>
+                </a>
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-info me-1" title="Ver">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button *ngIf="informe.accesoPublico" class="btn btn-danger btn-sm "(click)="statusInforme(informe)">
+                  <i class="bi bi-slash-circle"></i> Desactivar
+                </button>
+                <button *ngIf="informe.accesoPublico" class="btn btn-success btn-sm" (click)="statusInforme(informe)">
+                  <i class="bi bi-check-circle"></i> Activar
+                </button>
+                <button class="btn btn-sm btn-outline-danger" title="Eliminar">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="informes.length === 0">
+              <td colspan="5" class="text-center text-muted">No hay informes registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

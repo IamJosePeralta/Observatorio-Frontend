@@ -1,0 +1,16 @@
+.custom-thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+  }
+  
+  @media (max-width: 768px) {
+    .card-body h3 {
+      font-size: 1.5rem;
+    }
+    .table th, .table td {
+      font-size: 0.875rem;
+    }
+    .btn-sm {
+      font-size: 0.75rem;
+    }
+  }

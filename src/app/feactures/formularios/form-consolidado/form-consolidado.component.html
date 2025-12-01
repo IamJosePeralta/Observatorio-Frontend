@@ -1,0 +1,81 @@
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header text-white" style="background-color: #201A75;">
+      <h4 class="mb-0 text-center">Formulario Consolidado</h4>
+    </div>
+    <div class="card-body bg-white">
+      <form [formGroup]="formConsolidado" (ngSubmit)="guardar()">
+  
+        <!-- Fuente -->
+        <div class="mb-3">
+          <label for="fuente" class="form-label fw-semibold">Fuente</label>
+          <select class="form-select" id="fuente" formControlName="fuente">
+            <option value="">--Seleccione una fuente--</option>
+            <option *ngFor="let fuente of fuentes" [value]="fuente.nombre">
+              {{ fuente.nombre }}
+            </option>
+          </select>
+        </div>
+        
+        <!-- Combo actividades -->
+        <div class="mb-3">
+          <label for="actividad" class="form-label fw-bold">Actividad</label>
+          <select id="actividad" class="form-select"
+                  formControlName="actividad"
+                  (change)="onActividadChange($event)">
+            <option value="" disabled selected>Seleccione una actividad</option>
+            <option *ngFor="let act of actividades" [value]="act.actividad">
+              {{ act.actividad }}
+            </option>
+          </select>
+        </div>
+  
+        <!-- Periodo comparativo -->
+        <div class="mb-3 border rounded p-3 bg-light">
+          <label class="form-label fw-bold text-primary">Periodo comparativo</label>
+          <div class="row">
+            <div class="col-md-6">
+              <label class="form-label">Desde</label>
+              <input type="text" class="form-control"
+                     [value]="'01-01-' + anioActual" disabled>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Hasta</label>
+              <input type="date" class="form-control"
+                     formControlName="fechaFin">
+            </div>
+          </div>
+        </div>
+  
+        <!-- Inputs dinámicos -->
+        <div *ngFor="let indicador of selectedIndicadores" class="mb-4 border p-3 rounded">
+          <h6 class="fw-bold text-primary">{{ indicador }}</h6>
+          <div class="row">
+            <div class="col-md-4 mb-2">
+              <label class="form-label">{{anioAnterior}} (Total)</label>
+              <input type="number" class="form-control"
+                     [formControlName]="indicador + '_' + anioAnterior + '_total'" min="0">
+            </div>
+            <div class="col-md-4 mb-2">
+              <label class="form-label">{{anioAnterior}} (Parcial)</label>
+              <input type="number" class="form-control"
+                     [formControlName]="indicador + '_' + anioAnterior + '_parcial'" min="0">
+            </div>
+            <div class="col-md-4 mb-2">
+              <label class="form-label">{{anioActual}}</label>
+              <input type="number" class="form-control"
+                     [formControlName]="indicador + '_' + anioActual" min="0">
+            </div>
+          </div>
+        </div>
+  
+        <!-- Botones -->
+        <div class="d-flex justify-content-between mt-4">
+          <button type="submit" class="btn text-white px-4"
+                  style="background-color: #201A75;">Guardar</button>
+          <button type="button" class="btn btn-outline-secondary px-4"
+                  (click)="limpiar()">Limpiar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

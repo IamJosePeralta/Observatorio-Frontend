@@ -1,0 +1,42 @@
+<div>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" >
+      <p class="text-muted mb-3">
+        Ingresa tu correo electrónico y te enviaremos las instrucciones
+        para restablecer tu contraseña.
+      </p>
+    
+      <!-- Campo de correo -->
+      <div class="form-floating mb-3">
+        <input 
+          type="email"
+          id="typeEmail"
+          class="form-control"
+          formControlName="email"
+          placeholder="nombre@correo.com"
+        />
+        <label for="typeEmail">Correo electrónico</label>
+    
+        <!-- Validaciones -->
+        <div class="text-danger mt-1" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          <small *ngIf="form.get('email')?.errors?.['required']">El correo es obligatorio.</small>
+          <small *ngIf="form.get('email')?.errors?.['email']">Formato de correo inválido.</small>
+        </div>
+      </div>
+    
+      <!-- Botón enviar -->
+      <button 
+        type="submit"
+        class="btn w-100 mb-3 fw-semibold"
+        [disabled]="form.invalid"
+        style="background-color:#203A75; color:white;">
+        <i class="bi bi-envelope-paper me-2"></i> Enviar instrucciones
+      </button>
+    
+      <!-- Link volver -->
+      <div class="text-center">
+        <a (click)="cerrar.emit()" class="fw-semibold text-decoration-none" style="color:#203A75; cursor:pointer;">
+          <i class="bi bi-arrow-left-circle me-1"></i> Volver al inicio de sesión
+        </a>
+      </div>
+    </form>
+    </div>

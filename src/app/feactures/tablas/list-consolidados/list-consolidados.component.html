@@ -1,0 +1,26 @@
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Fuente</th>
+          <th>Periodo Fin</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of data">
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.fuente }}</td>
+          <td>{{ c.periodoFin | date: 'yyyy-MM-dd' }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" (click)="onVerDetalle(c)">
+              Ver Detalles
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

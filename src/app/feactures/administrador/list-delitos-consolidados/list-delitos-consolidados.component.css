@@ -1,0 +1,46 @@
+.detalles-table th, .detalles-table td {
+    vertical-align: middle;
+    text-align: center;
+    padding: 8px;
+  }
+  
+  .bg-primary {
+    background-color: #007bff !important;
+    color: #fff !important;
+  }
+  
+  .bg-info {
+    background-color: #cce5ff !important;
+    color: #212529 !important;
+  }
+  
+  .bg-success {
+    background-color: #28a745 !important;
+    color: #fff !important;
+  }
+  
+  .bg-warning {
+    background-color: #ffeeba !important;
+    color: #212529 !important;
+  }
+  
+  /* Subtotales y totales destacados */
+  .fw-bold {
+    font-weight: bold;
+  }
+  
+  .fs-5 { font-size: 1.25rem; }
+  .fs-6 { font-size: 1rem; }
+  
+  /* Opcional: para filas negativas y positivas */
+  .text-success { color: #28a745 !important; }
+  .text-danger { color: #dc3545 !important; }
+  .text-primary { color: #007bff !important; }
+  
+  /* Opcional: mejor separación visual */
+  .detalles-table {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+  }

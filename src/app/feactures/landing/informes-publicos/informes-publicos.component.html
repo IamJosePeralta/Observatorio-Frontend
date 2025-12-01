@@ -1,0 +1,37 @@
+<section class="container my-5" id="informes-publicos">
+  
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-primary">
+        <i class="bi bi-file-earmark-text me-2"></i> Informes Públicos
+      </h2>
+      <p class="text-muted">Consulta los documentos oficiales emitidos por el observatorio</p>
+    </div>
+  
+    <!-- Lista de informes -->
+    <div class="row" *ngIf="informes.length > 0; else noInformes">
+      <div class="col-md-4 mb-4" *ngFor="let informe of informes">
+        <div class="card h-100 border-0 shadow rounded-3">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title text-primary">{{ informe.nombre }}</h5>
+              <p class="card-text text-muted small">{{ informe.descripcion }}</p>
+            </div>
+            <div class="mt-3">
+              <a [href]="informe.urlArchivo" target="_blank" class="btn btn-outline-primary btn-sm w-100">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Ver Informe
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!--seccion sin informes  -->
+    <ng-template #noInformes>
+      <p class="text-muted text-center mt-4">
+        <i class="bi bi-exclamation-circle me-2"></i>
+        No hay informes disponibles al público en este momento.
+      </p>
+    </ng-template>
+  
+  </section>

@@ -1,0 +1,21 @@
+.swiper-responsive {
+  height: 400px; /* Desktop por defecto */
+}
+
+@media (max-width: 992px) { /* Tablets */
+  .swiper-responsive {
+    height: 300px;
+  }
+}
+
+@media (max-width: 576px) { /* Móviles */
+  .swiper-responsive {
+    height: 220px;
+  }
+}
+
+/* Estilos de las imágenes */
+.swiper-img {
+  object-fit: contain;
+  background-color: #fff; /* Fondo blanco para bordes visibles */
+}

@@ -1,0 +1,13 @@
+.topbar {
+    border-left: #fff solid 0.2px; 
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    height: 60px;
+    background-color: #203A75; /* Azul institucional */
+  }
+  
+  .rounded-circle{
+    background-color: #203A75;
+  }
+  

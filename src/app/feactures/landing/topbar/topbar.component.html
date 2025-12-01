@@ -1,0 +1,42 @@
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm py-2 px-3 mt-3" style="background-color: #ffffff; border-radius: 8px;">
+    <div class="container-fluid">
+  
+      <!-- Iconos de redes sociales -->
+      <div class="d-flex align-items-center gap-3 me-4">
+        <a href="#" class="text-primary fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-primary fs-5"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="text-primary fs-5"><i class="bi bi-instagram"></i></a>
+      </div>
+  
+      <!-- Botón colapsable para pantallas pequeñas  -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarContent">
+  
+        <!-- Enlaces de la secciones del landing page -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="#swiper">
+              <i class="bi bi-house-door-fill"></i> Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="#seccion-powerbi">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="#footer">Contacto</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-dark" [routerLink]="['/informes-public']" routerLinkActive="router-link-active">Informes</a>
+          </li>
+        </ul>
+  
+        <a class="btn text-white" style="background-color: #201A75;" [routerLink]="['/login']">
+          Iniciar sesión
+        </a>
+      </div>
+    </div>
+  </nav>

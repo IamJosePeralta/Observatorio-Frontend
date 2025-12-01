@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <h3 class="mb-3">Módulo de Consultas</h3>
+
+  <!-- Filtros -->
+  <app-filtros (filtrosAplicados)="onFiltrosAplicados($event)"></app-filtros>
+
+  <!-- Contenedor de tabla -->
+  <div class="card shadow-sm rounded-4 mt-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="text-primary fw-bold mb-0">Resultados</h5>
+
+      <div class="dropdown" *ngIf="resultados.length > 0">
+        <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+          <i class="bi bi-arrow-bar-up me-2"></i> Exportar
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" (click)="exportar('xlsx')">Excel</a></li>
+          <li><a class="dropdown-item" (click)="exportar('pdf')">PDF</a></li>
+          <li><a class="dropdown-item" (click)="exportar('csv')">CSV</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div *ngIf="!tipoSeleccionado" class="text-muted text-center">
+        Seleccione filtros y aplique búsqueda para ver resultados.
+      </div>
+
+      <!-- Mostrar tabla específica -->
+      <app-list-especificos
+        *ngIf="tipoSeleccionado === 'especifico'"
+        [data]="resultados">
+      </app-list-especificos>
+
+      <!-- Mostrar tabla consolidada -->
+      <app-list-consolidados
+        *ngIf="tipoSeleccionado === 'consolidado'"
+        [data]="resultados">
+      </app-list-consolidados>
+    </div>
+  </div>
+</div>

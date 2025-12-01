@@ -1,0 +1,30 @@
+.text-primary-institucional {
+    color: #201A75 !important;
+  }
+  
+  .btn-institucional {
+    background-color: #201A75;
+    color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+  
+  .btn-institucional:hover {
+    background-color: #17145a;
+    color: #fff;
+  }
+  
+  .btn-outline-institucional {
+    border: 2px solid #201A75;
+    color: #201A75;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+  
+  .btn-outline-institucional:hover {
+    background-color: #201A75;
+    color: #fff;
+  }

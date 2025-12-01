@@ -1,0 +1,8 @@
+services:
+  angular-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: docker-angular-sample
+    ports:
+      - "4200:4200"

@@ -1,0 +1,15 @@
+.container {
+    max-width: 900px;
+  }
+  
+  .card {
+    border-radius: 10px;
+  }
+  
+  .rounded-circle {
+    font-weight: bold;
+  }
+  
+  button {
+    margin-top: 10px;
+  }

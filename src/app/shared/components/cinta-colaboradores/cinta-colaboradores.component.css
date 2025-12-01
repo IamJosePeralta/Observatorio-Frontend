@@ -1,0 +1,55 @@
+.cinta-container {
+    overflow: hidden;
+    width: 100%;
+    background: #f8f9fa; /* color suave */
+    padding: 1rem 0;
+    position: relative;
+  }
+  
+  .cinta-track {
+    display: flex;
+    width: calc(200%); /* duplicado para animación continua */
+    animation: scroll 25s linear infinite;
+  }
+  
+  .cinta-container:hover .cinta-track {
+    animation-play-state: paused;
+  }
+  
+  .cinta-item {
+    flex: 0 0 auto;
+    width: 150px;
+    margin: 0 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .cinta-item img {
+    max-width: 100%;
+    max-height: 70px;
+    object-fit: contain;
+    filter: grayscale(40%);
+    transition: filter 0.3s ease;
+  }
+  
+  .cinta-item img:hover {
+    filter: grayscale(0%);
+  }
+  
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .cinta-item {
+      width: 100px;
+      margin: 0 1rem;
+    }
+  }
+  

@@ -1,0 +1,47 @@
+.custom-toast {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border-left: 5px solid;
+    background-color: #fff;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .custom-toast.success {
+    border-color: #38a169;
+    background-color: #e6ffed;
+    color: #22543d;
+  }
+  
+  .custom-toast.error {
+    border-color: #e53e3e;
+    background-color: #ffe6e6;
+    color: #822727;
+  }
+  
+  .custom-toast.warning {
+    border-color: #d69e2e;
+    background-color: #fefcbf;
+    color: #975a16;
+  }
+  
+  .custom-toast.info {
+    border-color: #4299e1;
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+  }
+  
+  .toast-body {
+    font-size: 14px;
+  }
+  
+  .icon-box {
+    min-width: 24px;
+  }
+  
+  
+  .btn-close {
+    filter: none;
+  }

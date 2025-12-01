@@ -1,0 +1,125 @@
+<div class="container my-5">
+  <h1 class="text-center mb-4" style="color: #201A75;">
+    Gestión de Usuarios <i class="bi bi-person-fill me-2"></i></h1>
+
+  <!-- Cards de resumen -->
+  <div class="row mb-3 justify-content-center">
+    <div class="col-md-3 mb-3">
+      <div class="card shadow-sm rounded-4 text-center">
+        <div class="card-body">
+          <h5 class="card-title text-dark">Usuarios</h5>
+          <h3>{{ users.length }}</h3>
+        </div>
+      </div>
+    </div>
+
+  <!-- Usuarios activos -->
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm rounded-4 text-center">
+      <div class="card-body">
+        <h5 class="card-title text-success">Activos</h5>
+        <h3>{{ usuariosActivos }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Usuarios inactivos -->
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm rounded-4 text-center">
+      <div class="card-body">
+        <h5 class="card-title text-danger">Inactivos</h5>
+        <h3>{{ usuariosInactivos }}</h3>
+      </div>
+    </div>
+  </div>
+  <!-- Encabezado de lista y filtro -->
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+    <h4 class="mb-2 mb-md-0">Lista de Usuarios</h4>
+    <div class="d-flex gap-2">
+      <input
+        type="text"
+        class="form-control form-control-sm"
+        placeholder="Buscar por nombre, apellido o correo..."
+        [(ngModel)]="filtro"
+      />
+      <button class="btn btn-success" (click)="onAddUser()">
+        <i class="bi bi-plus-circle"></i> Agregar Usuario
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card shadow-sm rounded-4">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>N° Identidad</th>
+              <th>Nombre</th>
+              <th>Correo Electrónico</th>
+              <th>Usuario</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let user of users | userFilter:filtro"
+              [ngClass]="{
+                'table-success': user.enabled,
+                'table-danger': !user.enabled
+              }"
+            >
+              <td>{{ user.identification }}</td>
+              <td>{{ user.name }} {{ user.lastName }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.userName }}</td>
+              <td>
+                <span
+                  class="badge rounded-pill"
+                  [ngClass]="{
+                    'bg-success': user.enabled,
+                    'bg-danger': !user.enabled
+                  }"
+                >
+                  {{ user.enabled ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm me-2"
+                  (click)="onEditUser(user)"
+                >
+                  <i class="bi bi-pencil-square"></i> Editar
+                </button>
+
+                <button
+                  *ngIf="user.enabled"
+                  class="btn btn-danger btn-sm"
+                  (click)="statusUsuario(user)"
+                >
+                  <i class="bi bi-slash-circle"></i> Desactivar
+                </button>
+
+                <button
+                  *ngIf="!user.enabled"
+                  class="btn btn-success btn-sm"
+                  (click)="statusUsuario(user)"
+                >
+                  <i class="bi bi-check-circle"></i> Activar
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="users.length === 0">
+              <td colspan="6" class="text-center text-muted py-4">
+                No hay usuarios disponibles
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

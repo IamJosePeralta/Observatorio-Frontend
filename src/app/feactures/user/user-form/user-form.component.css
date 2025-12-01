@@ -1,0 +1,40 @@
+.custom-card {
+    background: linear-gradient(to bottom, #ffffff, #f0f8ff);
+    border-radius: 20px;
+    width: 500px;
+    color: #203A75;
+  }
+  
+  .custom-input {
+    background-color: transparent;
+    border: 2px solid #203A75;
+    border-radius: 30px;
+    padding: 10px 20px;
+    color: #203A75;
+  }
+  
+  .custom-input::placeholder {
+    color: #203A75;
+  }
+  
+  .custom-input:focus {
+    border-color: #203A75;
+    box-shadow: 0 0 5px #203A75;
+    background-color: transparent;
+    color: #203A75;
+  }
+  
+  .custom-button {
+    background-color: #203A75;
+    border: none;
+    border-radius: 30px;
+    color: #ffffff;
+  }
+  
+  .custom-button:hover {
+    background-color: #000000;
+  }
+  
+  .text-danger {
+    font-size: 0.8rem;
+  }

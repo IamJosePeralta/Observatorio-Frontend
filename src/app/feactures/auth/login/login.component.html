@@ -1,0 +1,50 @@
+<!-- Formulario de login -->
+<form action="" (ngSubmit)="login()" method="post" id="Login" class="shadow-lg rounded-4 overflow-hidden" autocomplete="on">
+    <div class="left d-flex flex-column justify-content-center align-items-center text-white"
+      style="background-color: #201A75">
+      <img src="Seguridadblanco.png" alt="Logo Alcaldía" class="img-fluid logo-img mb-4" style="max-width: 200px">
+      <img src="OSERVATORIO.png" alt="Logo Observatorio" class="img-fluid mb-4" style="max-width: 100px">
+      <p class="fs-3 fw-bold text-center px-3">
+        Bienvenido al Observatorio de Seguridad y Convivencia Ciudadana
+      </p>
+    </div>
+    <div class="right bg-white">
+      <div>
+        <h4 class="mb-4">Iniciar sesión</h4>
+  
+        <div class="mb-3 position-relative">
+          <input type="text" [(ngModel)]="email" class="form-control" name="email" placeholder="Ej: Email@mail.com"
+            required 
+            autocomplete="username"/>
+          <i class="bi bi-person position-absolute top-50 end-0 translate-middle-y me-3 text-primary"></i>
+        </div>
+  
+        <div class="mb-3 position-relative">
+          <input type="password" [(ngModel)]="password" class="form-control" name="password" placeholder="Contraseña"
+            required 
+            autocomplete="current-password"/>
+          <i class="bi bi-lock-fill position-absolute top-50 end-0 translate-middle-y me-3 text-primary"></i>
+        </div>
+  
+        <a href="#" class="link-primary small" (click)="mostrarRecuperarClave($event)">Recuperar contraseña</a>
+        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+      </div>
+    </div>
+  </form>
+  
+  <div *ngIf="mostrarModal" class="modal fade show d-block bg-dark bg-opacity-50" tabindex="-1" 
+       style="height:100vh; z-index:1050;">
+    <div class="modal-dialog modal-dialog-centered modal-md">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header" style="background-color:#203A75; color: white;">
+          <img src="OSERVATORIO.png" alt="Logo OSCV" style="height: 30px; width: 30px; margin-right: 10px;">
+          <h5 class="modal-title">Recuperar Contraseña</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body px-4 py-4">
+          <app-recuperar-clave (cerrar)="cerrarModal()"></app-recuperar-clave>
+        </div>
+      </div>
+    </div>
+  </div>
+  

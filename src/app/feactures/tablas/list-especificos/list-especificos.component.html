@@ -1,0 +1,82 @@
+<div class="table-responsive"  style="max-height: 400px; overflow-y: auto;">
+  <table class="table table-hover align-middle table-bordered table-striped rounded-3 overflow-hidden">
+    <thead class="table-light text-center">
+      <tr>
+        <th>Fecha</th>
+        <th>Delito</th>
+        <th>Fuente</th>
+        <th>Comuna</th>
+        <th>Barrio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of data">
+        <td>{{ r.fecha || 'N/A' }}</td>
+        <td>{{ r.delito || 'N/A' }}</td>
+        <td>{{ r.fuente || 'N/A' }}</td>
+        <td>{{ r.comuna || 'N/A' }}</td>
+        <td>{{ r.barrio || 'N/A' }}</td>
+        <td class="text-center">
+          <button class="btn btn-sm btn-outline-info" (click)="onVerDetalle(r)">
+            <i class="bi bi-eye-fill me-1"></i> Ver
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal Detalle -->
+<div
+  #detallesModal
+  class="modal fade"
+  tabindex="-1"
+  aria-labelledby="detalleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="detalleModalLabel">Detalles del hecho delictivo</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <div *ngIf="detalleSeleccionado">
+          <div class="row">
+            <div class="col-md-6 mb-2"><strong>Fecha:</strong> {{ detalleSeleccionado.fecha || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Rango horario:</strong> {{ detalleSeleccionado.rangoHorario || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Tipo delito:</strong> {{ detalleSeleccionado.tipoDelito || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Delito:</strong> {{ detalleSeleccionado.delito || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Fuente:</strong> {{ detalleSeleccionado.fuente || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Comuna:</strong> {{ detalleSeleccionado.comuna || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Barrio:</strong> {{ detalleSeleccionado.barrio || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Zona:</strong> {{ detalleSeleccionado.zona || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Tipo de arma:</strong> {{ detalleSeleccionado.tipoArma || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Medio de transporte:</strong> {{ detalleSeleccionado.medioTransporte || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Modalidad:</strong> {{ detalleSeleccionado.modalidad || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Posibles culpables:</strong> {{ detalleSeleccionado.posiblesCulpables || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Esclarecido:</strong> {{ detalleSeleccionado.esclarecido || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Latitud:</strong> {{ detalleSeleccionado.latitud || 'N/A' }}</div>
+            <div class="col-md-6 mb-2"><strong>Longitud:</strong> {{ detalleSeleccionado.longitud || 'N/A' }}</div>
+          </div>
+
+          <!-- Campos adicionales dinámicos -->
+          <div *ngIf="detalleSeleccionado.camposAdicionales && campoKeys.length > 0" class="mt-4">
+            <h6 class="fw-bold border-bottom pb-2 mb-3">Campos adicionales</h6>
+            <div class="row">
+              <div class="col-md-6 mb-2" *ngFor="let key of campoKeys">
+                <strong>{{ key }}:</strong> {{ detalleSeleccionado.camposAdicionales[key] }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

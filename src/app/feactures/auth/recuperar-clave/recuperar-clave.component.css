@@ -1,0 +1,45 @@
+:host {
+    display: block;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+  }
+  
+  .bg-institucional {
+    background-color: #203A75 !important;
+  }
+  
+  .text-institucional {
+    color: #203A75;
+  }
+  
+  .btn-institucional {
+    background-color: #203A75;
+    color: #fff;
+    border: none;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-institucional:hover {
+    background-color: #162956;
+    color: #fff;
+  }
+  
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .card {
+    animation: fadeInUp 0.5s ease-out;
+  }
+  
+  
+  

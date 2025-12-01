@@ -1,0 +1,26 @@
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Registrar Nueva Fuente</h5>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="fuenteForm" (ngSubmit)="onSubmit()">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre de la Fuente</label>
+                    <input type="text" class="form-control" id="nombre" placeholder="Ej: Policía Nacional"
+                        formControlName="nombre">
+                    <div *ngIf="fuenteForm.get('nombre')?.invalid && (fuenteForm.get('nombre')?.dirty || fuenteForm.get('nombre')?.touched)"
+                        class="alert alert-danger mt-2">
+                        <div *ngIf="fuenteForm.get('nombre')?.errors?.['required']">
+                            El nombre de la fuente es obligatorio.
+                        </div>
+                        <div *ngIf="fuenteForm.get('nombre')?.errors?.['minlength']">
+                            El nombre de la fuente debe tener al menos 3 caracteres.
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar Fuente</button>
+            </form>
+        </div>
+    </div>
+  </div>

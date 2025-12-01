@@ -1,0 +1,36 @@
+<section class="dashboard-section py-5" id="seccion-powerbi">
+
+    <!-- Título y Cabecera de la seccion de tableros-->
+    <div class="container text-center mb-5">
+      <h1 class="fw-bold mb-3 border-bottom border-4 pb-2 d-inline-block" style="color: #201A75;">
+        TABLEROS DINÁMICOS
+      </h1>
+      <h2 class="text-secondary mt-4">Delitos en Valledupar</h2>
+      <p class="text-muted mb-1"><strong>Vigencia:</strong> 2024 - 2025</p>
+      <p class="text-muted"><strong>Responsable:</strong> Observatorio de Seguridad y Convivencia</p>
+    </div>
+  
+    <!-- Descripción para una mayor informacion de los tableros-->
+    <div class="container mb-5">
+      <h3 class="text-center mb-4" style="color: #201A75;">Descripción</h3>
+      <p class="text-justify mx-auto" style="max-width: 900px; color: #333;">
+        Información de los delitos ocurridos en el municipio según modalidad y conducta delictiva, barrios y comunas de ocurrencia, armas y medios empleados, móvil del agresor y de la víctima, curso de vida y género de la víctima, con una desagregación temporal por mes, día y hora de ocurrencia.
+      </p>
+    </div>
+  
+      <div class="row g-4">
+      <div class="col-md-3" *ngFor="let tablero of tableros">
+        <div class="p-3 bg-white text-center tablero-card" 
+             [class.tablero-activo]="tableroSeleccionado === tablero.id"
+             (click)="mostrarTablero(tablero.id)">
+             <i [class]="tablero.icono" style="font-size: 2.5rem; color: #203A75;"></i>           <h5 class="fw-bold" style="color:#201A75;">{{ tablero.titulo }}</h5>
+          <p class="small text-muted" style="color: #333;">{{ tablero.descripcion }}</p>
+        </div>
+      </div>
+    </div>
+  
+    <div class="tablero-container mt-4" *ngIf="tableroSeleccionado">
+      <iframe [src]="getIframeUrl()" width="100%" height="600" frameborder="0"></iframe>
+    </div>
+    
+  </section>

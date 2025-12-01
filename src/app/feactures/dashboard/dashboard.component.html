@@ -1,0 +1,51 @@
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div class="dashboard-container py-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold m-0">Dashboard</h1>
+  </div>
+
+  <!-- Dashboard Embebido -->
+  <div class="dashboard-embed mb-5 rounded shadow-sm overflow-hidden position-relative">
+    <iframe #iframeRef [src]="safeUrl" title="Dashboard Power BI" width="100%" height="600" frameborder="0"
+      allowfullscreen></iframe>
+
+    <!-- Botón para pantalla completa -->
+    <button class="btn btn-sm btn-primary position-absolute" style="top: 10px; right: 10px; z-index: 10"
+      (click)="openFullscreen()"><i class="bi bi-arrows-fullscreen"></i>
+      Pantalla completa
+    </button>
+  </div>
+
+  <!-- Botones de navegación -->
+  <div class="d-flex flex-wrap justify-content-center gap-4 mt-4">
+    <div class="dashboard-card text-center shadow-sm" 
+    [routerLink]="['/user']" routerLinkActive="router-link-active" 
+    role="button">
+      <i class="fas fa-users fa-2x mb-2 text-primary"></i>
+      <div>USUARIOS</div>
+    </div>
+
+    <div class="dashboard-card text-center shadow-sm" role="button">
+      <i class="fas fa-database fa-2x mb-2 text-secondary"></i>
+      <div>DATOS</div>
+    </div>
+
+    <div class="dashboard-card text-center shadow-sm" 
+    [routerLink]="['/consultas']" routerLinkActive="router-link-active" 
+    role="button">
+      <i class="fas fa-search fa-2x mb-2 text-success"></i>
+      <div>CONSULTAS</div>
+    </div>
+
+    <div class="dashboard-card text-center shadow-sm" 
+    [routerLink]="['/gestion-informes']" routerLinkActive="router-link-active" 
+    role="button">
+      <i class="fas fa-file-alt fa-2x mb-2 text-danger"></i>
+      <div>INFORMES</div>
+    </div>
+  </div>
+
+</div>

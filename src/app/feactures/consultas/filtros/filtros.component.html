@@ -1,0 +1,103 @@
+<div class="container p-4 shadow rounded bg-light">
+  <form [formGroup]="filtroForm" class="container p-4 shadow rounded bg-light">
+    <h4 class="mb-3">Filtros</h4>
+
+    <!-- Selección de tipo -->
+    <div class="mb-3">
+      <label class="form-label">Tipo de Datos</label>
+      <select class="form-select" formControlName="tipo" (change)="onTipoChange($event)">
+        <option value="" disabled selected>Seleccione...</option>
+        <option value="consolidado">Consolidados</option>
+        <option value="especifico">Específicos</option>
+      </select>
+    </div>
+
+    <!-- Filtros comunes -->
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Periodo</label>
+        <select class="form-select" formControlName="periodo">
+          <option value=""> -- Seleccione un Periodo -- </option>
+          <option *ngFor="let p of periodos" [value]="p">{{ p }}</option>
+        </select>
+      </div>
+
+      <div class=" col-md-6 mb-3">
+        <label for="fuente" class="form-label fw-semibold">Fuente</label>
+        <select id="fuente" class="form-select" formControlName="fuente">
+          <option value=""> --Seleccione una fuente-- </option>
+          <option *ngFor="let fuente of fuentes" [value]="fuente.nombre">{{ fuente.nombre }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Filtros solo si son ESPECÍFICOS -->
+    <div *ngIf="tipoSeleccionado === 'especifico'" class="row">
+
+
+      <!-- Tipología -->
+      <div class="col-md-4 mb-3">
+        <label for="tipologia" class="form-label fw-semibold">Tipología</label>
+        <select id="tipologia" class="form-select" formControlName="tipologia" (change)="onTipologiaChange($event)">
+          <option value="">-- Selecciona una tipología --</option>
+          <option *ngFor="let t of tipologias" [value]="t.tipologia">
+            {{ t.tipologia }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Delito -->
+      <div class="col-md-4 mb-3">
+        <label for="delito" class="form-label fw-semibold">Delito</label>
+        <select id="delito" class="form-select" formControlName="delito" [disabled]="!delitos.length">
+          <option value=""> Selecciona un delito </option>
+          <option *ngFor="let d of delitos" [value]="d.nombre">
+            {{ d.nombre }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label for="comuna" class="form-label fw-semibold">Comuna</label>
+        <select id="comuna" formControlName="comuna" class="form-select" (change)="onComunaChange($event)">
+          <option value="">-- Seleccione una comuna --</option>
+          <option *ngFor="let comuna of comunas" [value]="comuna.nombre">
+            {{ comuna.nombre }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Barrio -->
+      <div class="col-md-4 mb-3">
+        <label for="barrio" class="form-label fw-semibold">Barrio</label>
+        <select id="barrio" formControlName="barrio" class="form-select">
+          <option value="">-- Seleccione un barrio --</option>
+          <option *ngFor="let barrio of barrios" [value]="barrio.nombre">
+            {{ barrio.nombre }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Arma</label>
+        <select class="form-select" formControlName="arma">
+          <option value="">Seleccione...</option>
+          <option *ngFor="let a of armas" [value]="a">{{ a }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Género de la víctima</label>
+        <select class="form-select" formControlName="genero">
+          <option value="">Seleccione...</option>
+          <option *ngFor="let g of generos" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Botón aplicar -->
+    <div class="d-flex justify-content-end mt-3">
+      <button class="btn btn-primary" (click)="aplicarFiltros()">Aplicar</button>
+    </div>
+  </form>
+</div>

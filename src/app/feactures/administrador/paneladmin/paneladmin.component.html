@@ -1,0 +1,58 @@
+<div class="container py-5">
+    <h2 class="text-center mb-5">Panel de Administrador</h2>
+  
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 justify-content-center">
+      <div class="col d-flex justify-content-center">
+        <button class="btn btn-warning btn-lg w-100 shadow" style="max-width: 280px;" (click)="mostrarFormulario('fuentes')">
+          <i class="bi bi-diagram-3 me-2"></i> Gestionar Fuentes
+        </button>
+      </div>
+  
+      <div class="col d-flex justify-content-center">
+        <button class="btn btn-success btn-lg w-100 shadow" style="max-width: 280px;" (click)="mostrarFormulario('tiposDelito')">
+          <i class="bi bi-shield-exclamation me-2"></i> Tipos de Delito
+        </button>
+      </div>
+  
+      <div class="col d-flex justify-content-center">
+        <button class="btn btn-info btn-lg w-100 shadow" style="max-width: 280px;" (click)="mostrarFormulario('variablesDelito')">
+          <i class="bi bi-link-45deg me-2"></i> Asignar Variables
+        </button>
+      </div>
+  
+      <div class="col d-flex justify-content-center">
+        <button class="btn btn-info btn-lg w-100 shadow" style="max-width: 280px;" (click)="mostrarFormulario('dashboard')">
+          <i class="bi bi-link-45deg me-2"></i> Dashboard Delitos
+        </button>
+      </div>
+  
+      <div class="col d-flex justify-content-center">
+        <div class="col d-flex justify-content-center">
+          <button class="btn btn-danger btn-lg w-100 shadow" style="max-width: 280px;" (click)="mostrarFormulario('delitosConsolidados')">
+            <i class="bi bi-clipboard-data me-2"></i> Delitos Consolidados
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Componentes -->
+  
+    <div *ngIf="formularioVisible === 'fuentes'" class="mt-4">
+      <app-form-fuentes></app-form-fuentes>
+    </div>
+  
+    <div *ngIf="formularioVisible === 'tiposDelito'" class="mt-4">
+      <app-form-tipo-delitos></app-form-tipo-delitos>
+    </div>
+  
+    <div *ngIf="formularioVisible === 'variablesDelito'" class="mt-4">
+      <app-form-variables-delitos></app-form-variables-delitos>
+    </div>
+    <div *ngIf="formularioVisible === 'delitosConsolidados'" class="mt-4">
+      <app-list-delitos-consolidados></app-list-delitos-consolidados>
+    </div>
+    <div *ngIf="formularioVisible=== 'dashboard'" class="mt-4">
+       <app-dashboard-delitos></app-dashboard-delitos>  
+    </div>
+  
+  </div>

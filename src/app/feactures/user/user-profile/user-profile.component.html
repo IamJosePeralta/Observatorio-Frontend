@@ -1,0 +1,81 @@
+<div class="container mt-4">
+    <h3 class="text-center mb-4" style="color:#203A75;">Perfil de Usuario</h3>
+    <div class="card shadow-sm p-4 border-0 rounded-4">
+      <div class="row">
+        <!--avatar y acciones -->
+        <div class="col-md-3 text-center d-flex flex-column align-items-center border-end">
+          <div
+            class="rounded-circle text-white d-flex justify-content-center align-items-center mb-3 shadow"
+            style="width: 90px; height: 90px; font-size: 2rem; background-color:#203A75;"
+          >
+            {{ getFirstLetter(user.email) }}
+          </div>
+          <h5 class="mb-1">{{ user.name }} {{ user.lastName }}</h5>
+          <label class="text-muted small mb-3">ID: {{ user.identification }}</label>
+          <button class="btn w-100 text-white"
+                  style="background-color:#203A75;"
+                  (click)="mostrarChangePassword($event)">
+            Cambiar contraseña
+          </button>
+        </div>
+  
+        <!--información del usuario -->
+        <div class="col-md-9">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Nombres:</strong>
+              <p class="form-control-plaintext">{{ user.name }}</p>
+            </div>
+            <div class="col-md-6">
+              <strong>Apellidos:</strong>
+              <p class="form-control-plaintext">{{ user.lastName }}</p>
+            </div>
+          </div>
+  
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Email:</strong>
+              <p class="form-control-plaintext">{{ user.email }}</p>
+            </div>
+            <div class="col-md-6">
+              <strong>Usuario:</strong>
+              <p class="form-control-plaintext">{{ user.userName }}</p>
+            </div>
+          </div>
+  
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Estado:</strong>
+              <span class="badge px-3 py-2 rounded-pill"
+                    [ngClass]="{'bg-success': user.enabled, 'bg-danger': !user.enabled}">
+                {{ user.enabled ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="MostrarModal" 
+       class="modal fade show d-block bg-dark bg-opacity-50" 
+       tabindex="-1" 
+       style="height:100vh;z-index:1050;">
+    
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header" style="background-color:#203A75; color: white;">
+          <img src="OSERVATORIO.png" alt="Logo OSCV" style="height: 40x; width: 40px; margin-right: 10px;">
+          <h5 class="modal-title">Cambiar contraseña</h5>
+          <button type="button" 
+                  class="btn-close btn-close-white" 
+                  (click)="cerrarModal()" 
+                  aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body px-4 py-4">
+          <app-change-password (cerrar)="cerrarModal()"></app-change-password>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,68 @@
+:host {
+    display: block;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .card {
+    border-radius: 1.25rem;
+    animation: fadeIn 0.8s ease;
+  }
+  
+  .text-danger-custom {
+    color: #BD2E2E;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .text-primary-custom {
+    color: #203A75;
+    font-weight: 600;
+  }
+  
+  .card-title {
+    font-size: 1.5rem;
+  }
+  
+  .card-text {
+    font-size: 1rem;
+    color: #495057;
+  }
+  
+  .btn-primary-custom {
+    background-color: #203A75;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-primary-custom:hover {
+    background-color: #162956;
+    color: white;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 576px) {
+    h1.display-4 {
+      font-size: 2.5rem;
+    }
+  
+    .card-title {
+      font-size: 1.2rem;
+    }
+  
+    .card-text {
+      font-size: 0.95rem;
+    }
+  }

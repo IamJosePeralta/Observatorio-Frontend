@@ -1,0 +1,31 @@
+<header id="topbar" class="topbar d-flex justify-content-between align-items-center px-4 py-2 shadow-sm ">
+    <h5 class="m-0 fw-semibold" style="color: white;"> {{seccion}} </h5>
+  
+    <div class="dropdown ">
+      <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        <div class="rounded-circle text-white d-flex justify-content-center align-items-center me-2"
+          style="width: 32px; height: 32px; ">
+          {{getFirstLetter(authService.currentUser.email)}}
+        </div>
+        {{authService.currentUser.email}}
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+        <!-- Configuración de cuenta -->
+        <li>
+          <a class="dropdown-item fw-semibold d-flex align-items-center" [routerLink]="['/profile']"
+            style="color:#203A75;">
+            <i class="bi bi-gear-fill me-2"></i> Configuración de cuenta
+          </a>
+        </li>
+        <li>
+          <hr class="dropdown-divider">
+        </li>
+        <li>
+          <button class="dropdown-item fw-semibold d-flex align-items-center text-danger" (click)="logout()">
+            <i class="bi bi-box-arrow-right me-2"></i> Cerrar sesión
+          </button>
+        </li>
+      </ul>
+    </div>
+  </header>

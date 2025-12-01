@@ -1,0 +1,12 @@
+.tablero-card {
+    cursor: pointer;
+    border: 1px solid hsl(0, 0%, 80%);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+  }
+  .tablero-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  .tablero-activo {
+    border: 2px solid #BD2E2E;
+  }

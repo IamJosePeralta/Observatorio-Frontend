@@ -1,0 +1,233 @@
+<div class="container mt-4">
+  <!-- Encabezado -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary-institucional">Registro hecho delictivo</h2>
+    <div>
+      <button class="btn btn-outline-institucional me-2">
+        <i class="bi bi-eye"></i> Visualizar
+      </button>
+      <button class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+      </button>
+    </div>
+  </div>
+
+  <!-- Card con formulario -->
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-4">
+
+      <form [formGroup]="delitoForm" (ngSubmit)="onSubmit()">
+
+        <!-- Fecha -->
+        <div class="mb-3">
+          <label for="fecha" class="form-label fw-semibold">Fecha</label>
+          <input type="date" id="fecha" class="form-control" formControlName="fecha">
+          <small class="text-danger" *ngIf="showError('fecha')">
+            {{ getError('fecha') }}
+          </small>
+        </div>
+
+        <!-- Rango Horario -->
+        <div class="mb-3">
+          <label for="rangoHorario" class="form-label fw-semibold">Rango Horario</label>
+          <input type="text" id="rangoHorario" class="form-control" formControlName="rangoHorario">
+        </div>
+
+        <!-- Tipología -->
+        <div class="mb-3">
+          <label for="tipoDelito" class="form-label fw-semibold">Tipología</label>
+          <select id="tipoDelito" class="form-select" formControlName="tipoDelito" (change)="onTipologiaChange($event)">
+            <option value="">-- Selecciona una tipología --</option>
+            <option *ngFor="let t of tipologias" [value]="t.tipologia">{{ t.tipologia }}</option>
+          </select>
+          <small class="text-danger" *ngIf="showError('tipoDelito')">
+            {{ getError('tipoDelito') }}
+          </small>
+        </div>
+
+        <!-- Delito -->
+        <div class="mb-3">
+          <label for="delito" class="form-label fw-semibold">Delito</label>
+          <select id="delito" class="form-select" formControlName="delito" [disabled]="!delitos.length"
+            (change)="onDelitoChange($event)">
+            <option value="">-- Selecciona un delito --</option>
+            <option *ngFor="let d of delitos" [value]="d.nombre">{{ d.nombre }}</option>
+          </select>
+          <small class="text-danger" *ngIf="showError('delito')">
+            {{ getError('delito') }}
+          </small>
+        </div>
+
+        <!-- Fuente -->
+        <div class="mb-3">
+          <label for="fuente" class="form-label fw-semibold">Fuente</label>
+          <select id="fuente" class="form-select" formControlName="fuente">
+            <option value="">-- Seleccione una fuente --</option>
+            <option *ngFor="let fuente of fuentes" [value]="fuente.nombre">{{ fuente.nombre }}</option>
+          </select>
+          <small class="text-danger" *ngIf="showError('fuente')">
+            {{ getError('fuente') }}
+          </small>
+        </div>
+
+        <!-- Comuna -->
+        <div class="mb-3">
+          <label for="comuna" class="form-label fw-semibold">Comuna</label>
+          <select id="comuna" formControlName="comuna" class="form-select" (change)="onComunaChange($event)">
+            <option value="">-- Seleccione una comuna --</option>
+            <option *ngFor="let comuna of comunas" [value]="comuna.nombre">{{ comuna.nombre }}</option>
+          </select>
+          <small class="text-danger" *ngIf="showError('comuna')">
+            {{ getError('comuna') }}
+          </small>
+        </div>
+
+        <!-- Barrio -->
+        <div class="mb-3">
+          <label for="barrio" class="form-label fw-semibold">Barrio</label>
+          <select id="barrio" formControlName="barrio" class="form-select">
+            <option value="">-- Seleccione un barrio --</option>
+            <option *ngFor="let barrio of barrios" [value]="barrio.nombre">{{ barrio.nombre }}</option>
+          </select>
+          <small class="text-danger" *ngIf="showError('barrio')">
+            {{ getError('barrio') }}
+          </small>
+        </div>
+
+        <!-- Latitud -->
+        <div class="mb-3">
+          <label for="latitud" class="form-label fw-semibold">Latitud</label>
+          <input type="number" id="latitud" class="form-control" formControlName="latitud">
+          <small class="text-danger" *ngIf="showError('latitud')">
+            {{ getError('latitud') }}
+          </small>
+        </div>
+
+        <!-- Longitud -->
+        <div class="mb-3">
+          <label for="longitud" class="form-label fw-semibold">Longitud</label>
+          <input type="number" id="longitud" class="form-control" formControlName="longitud">
+          <small class="text-danger" *ngIf="showError('longitud')">
+            {{ getError('longitud') }}
+          </small>
+        </div>
+
+        <!-- Modalidad -->
+        <div class="mb-3">
+          <label for="modalidad" class="form-label fw-semibold">Modalidad</label>
+          <input type="text" id="modalidad" class="form-control" formControlName="modalidad">
+        </div>
+
+        <!-- Posibles Culpables -->
+        <div class="mb-3">
+          <label for="posiblesCulpables" class="form-label fw-semibold">Posibles Culpables</label>
+          <textarea id="posiblesCulpables" class="form-control" formControlName="posiblesCulpables"></textarea>
+        </div>
+
+        <!-- Tipo de Arma -->
+        <div class="mb-3">
+          <label for="tipoArma" class="form-label fw-semibold">Tipo de Arma</label>
+          <input type="text" id="tipoArma" class="form-control" formControlName="tipoArma">
+        </div>
+
+        <!--medio de transporte-->
+        <div class="mb-3">
+          <label for="medioTransporte" class="form-label fw-semibold">Medio de transporte</label>
+          <input type="text" id="medioTransporte" class="form-control" formControlName="medioTransporte">
+        </div>
+
+        <!-- Esclarecido -->
+        <div class="mb-3">
+          <label for="esclarecido" class="form-label fw-semibold">Esclarecido</label>
+          <input type="text" id="esclarecido" class="form-control" formControlName="esclarecido">
+        </div>
+
+        <!-- Campos adicionales dinámicos -->
+        <div class="mb-3" *ngIf="variablesAdicionales.length">
+          <h5 class="fw-bold text-primary-institucional">Campos adicionales</h5>
+
+          <div *ngFor="let variable of variablesAdicionales" class="mb-3">
+            <label class="form-label fw-semibold">{{ variable.nombre }}</label>
+
+            <!-- Renderizado según el tipo -->
+            <ng-container [ngSwitch]="variable.unidad">
+              <input *ngSwitchCase="'texto'" type="text" class="form-control"
+                [(ngModel)]="valoresAdicionales[variable.nombre]" name="{{variable.nombre}}">
+              <input *ngSwitchCase="'numero'" type="number" class="form-control"
+                [(ngModel)]="valoresAdicionales[variable.nombre]" name="{{variable.nombre}}">
+              <select *ngSwitchCase="'select'" class="form-select" [(ngModel)]="valoresAdicionales[variable.nombre]"
+                name="{{variable.nombre}}">
+                <option *ngFor="let op of variable.opciones" [value]="op">{{ op }}</option>
+              </select>
+              <!-- Default -->
+              <input *ngSwitchDefault type="text" class="form-control" [(ngModel)]="valoresAdicionales[variable.nombre]"
+                name="{{variable.nombre}}">
+            </ng-container>
+          </div>
+        </div>
+
+        
+
+        <!-- Víctimas -->
+        <div formArrayName="victimas" class="mb-3">
+          <h5 class="fw-bold text-primary-institucional">Víctimas</h5>
+
+          <div *ngFor="let v of victimas.controls; let i=index" [formGroupName]="i"
+            class="border p-3 mb-3 rounded bg-light position-relative">
+
+            <input type="text" placeholder="Nombre" class="form-control mb-2" formControlName="nombre">
+            <small class="text-danger" *ngIf="showError('nombre')">
+              {{ getError('nombre') }}
+            </small>
+
+            <input type="text" placeholder="Cédula" class="form-control mb-2" formControlName="cedula">
+            <small class="text-danger" *ngIf="showError('cedula')">
+              {{ getError('cedula') }}
+            </small>
+
+            <input type="text" placeholder="Etapa de vida" class="form-control mb-2" formControlName="etapaVida">
+            <small class="text-danger" *ngIf="showError('etapaVida')">
+              {{ getError('etapaVida') }}
+            </small>
+
+            <input type="text" placeholder="Género" class="form-control mb-2" formControlName="genero">
+            <small class="text-danger" *ngIf="showError('genero')">
+              {{ getError('genero') }}
+            </small>
+
+            <input type="number" placeholder="Edad" class="form-control mb-2" formControlName="edad">
+            <small class="text-danger" *ngIf="showError('edad')">
+              {{ getError('edad') }}
+            </small>
+
+            <input type="text" placeholder="Anotaciones" class="form-control mb-2" formControlName="anotaciones">
+            <small class="text-danger" *ngIf="showError('anotaciones')">
+              {{ getError('anotaciones') }}
+            </small>
+
+            <div class="text-end">
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeVictima(i)">
+                <i class="bi bi-x-circle"></i> Eliminar
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-outline-institucional" (click)="addVictima()">
+            <i class="bi bi-person-plus"></i> Agregar víctima
+          </button>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end mt-4">
+          <button type="button" class="btn btn-light me-2" (click)="delitoForm.reset(); victimas.clear()">
+            <i class="bi bi-eraser"></i> Limpiar
+          </button>
+          <button type="submit" class="btn btn-institucional">
+            <i class="bi bi-save"></i> Guardar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

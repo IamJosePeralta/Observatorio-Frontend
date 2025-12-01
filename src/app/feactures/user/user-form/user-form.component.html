@@ -1,0 +1,55 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card p-4 shadow-lg custom-card">
+      <h2 class="text-center mb-4 text-primary">
+        {{ isEditMode ? 'Actualizar Usuario' : 'Registrar Usuario' }}
+      </h2>
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="identification" class="form-label fw-bold">Identificación</label>
+          <input type="text" id="identification" class="form-control custom-input" formControlName="identification" placeholder="Identificación" />
+          <div *ngIf="userForm.get('identification')?.invalid && userForm.get('identification')?.touched" class="text-danger">
+            <small>La identificación es obligatoria.</small>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label for="name" class="form-label fw-bold">Nombre</label>
+          <input type="text" id="name" class="form-control custom-input" formControlName="name" placeholder="Nombre" />
+          <div *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched" class="text-danger">
+            <small>El nombre es obligatorio.</small>
+          </div>
+        </div>
+  
+       
+        <div class="mb-3">
+          <label for="lastName" class="form-label fw-bold">Apellido</label>
+          <input type="text" id="lastName" class="form-control custom-input" formControlName="lastName" placeholder="Apellido" />
+          <div *ngIf="userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched" class="text-danger">
+            <small>El apellido es obligatorio.</small>
+          </div>
+        </div>
+      
+        <div class="mb-3">
+          <label for="email" class="form-label fw-bold">Correo Electrónico</label>
+          <input type="email" id="email" class="form-control custom-input" formControlName="email" placeholder="Ej: correo@mail.com" />
+          <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="text-danger">
+            <small>El correo electrónico es obligatorio.</small>
+          </div>
+        </div>
+  
+        <div class="form-check mb-3">
+          <input type="checkbox" id="enabled" class="form-check-input" formControlName="enabled" />
+          <label for="enabled" class="form-check-label fw-bold">¿Habilitar?</label>
+        </div>
+  
+        <button type="submit" class="btn btn-primary w-100 custom-button">
+          {{ isEditMode ? 'Actualizar Usuario' : 'Registrar Usuario' }}
+        </button>
+  
+        <button type="button" class="btn btn-secondary w-100 mt-2 custom-button" (click)="resetForm()">
+          <i class="bi bi-arrow-clockwise"></i> Limpiar Formulario
+        </button>
+      </form>
+    </div>
+  </div>
+  

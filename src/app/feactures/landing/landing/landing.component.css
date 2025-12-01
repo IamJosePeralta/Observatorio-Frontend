@@ -1,0 +1,65 @@
+/* ==== Ajustes generales para todas las secciones ==== */
+section {
+    scroll-margin-top: 80px; /* útil si usas un navbar fijo */
+    transition: all 0.3s ease-in-out;
+  }
+  
+  section h4 {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  
+  /* ==== Ajustes visuales generales ==== */
+  .container-xxl,
+  .container-fluid {
+    border-radius: 1rem;
+    background-color: #f8f9fa;
+  }
+  
+  /* ==== Espaciado responsivo ==== */
+  @media (max-width: 768px) {
+    section {
+      padding: 1rem 0;
+    }
+  
+    .container-xxl,
+    .container-fluid {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+  
+    h4 {
+      font-size: 1.25rem;
+    }
+  }
+  
+  /* ==== Pantallas medianas (tablets/laptops) ==== */
+  @media (min-width: 769px) and (max-width: 1199px) {
+    h4 {
+      font-size: 1.5rem;
+    }
+  }
+  
+  /* ==== Pantallas grandes (monitores Full HD o más) ==== */
+  @media (min-width: 1200px) {
+    .container-xxl {
+      max-width: 1600px;
+    }
+  }
+  
+  /* ==== Ultra grandes (monitores 2K o 4K, 30"+) ==== */
+  @media (min-width: 2560px) {
+    .container-xxl {
+      max-width: 2200px;
+    }
+  
+    h4 {
+      font-size: 2rem;
+    }
+  
+    section {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+  }
+  
